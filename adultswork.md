@@ -8,3 +8,11 @@ from aplustools.adultswork import EnhancedString
 string = EnhancedString("Hello beautiful world!")
 print(string.remove("beautiful")
 ```
+# EnhancedDict
+```
+from aplustools.adultswork import EnhancedDict
+
+dict = EnhancedDict({0: "Hello", 1: "world"})
+dict2 = {1: "dark", 2: "world!"}
+print(dict + dict2)
+```
