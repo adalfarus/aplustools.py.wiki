@@ -72,8 +72,6 @@ def bing_provider(self, queries: Union[str, List[str]]) -> Optional[str]:
 
 ## Usage Examples
 
-## Usage Examples
-
 ### Checking URL Accessibility and Crawlability
 You can use the `check_url` function to check the accessibility and crawlability of a URL.
 
