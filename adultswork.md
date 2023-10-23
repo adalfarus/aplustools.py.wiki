@@ -9,7 +9,7 @@ string = EnhancedString("Hello beautiful world!")
 print(string.remove("beautiful")
 ```
 # EnhancedDict
-```
+```python
 from aplustools.adultswork import EnhancedDict
 
 dict = EnhancedDict({0: "Hello", 1: "world"})
