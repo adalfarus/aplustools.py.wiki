@@ -20,7 +20,7 @@ if (contains_only_directories("./folder2") or is_empty_directory("./folder2")) a
     os.rmdir("./folder2")
 
 my_folder = Path("./folder")
-if not my_path.exists():
+if not my_folder.exists():
     my_folder.create_directory()
 
 copy("./file2.file", "./folder")
