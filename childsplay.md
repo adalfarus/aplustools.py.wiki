@@ -1,4 +1,4 @@
-!EXPERIMENTAL! !DESTROYS YOUR PYTHON RUNTIME NEVER USE IN PRODUCTION! Aims to make python standard classes easier and more consistent
+!EXPERIMENTAL! !DESTROYS YOUR PYTHON RUNTIME NEVER USE IN PRODUCTION! Aims to make python standard classes easier and more consistent.
 # ImportClass
 ```python
 from aplustools.childsplay import ImportClass
