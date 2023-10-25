@@ -35,7 +35,7 @@ This module provides a set of classes and methods to manage images both locally 
 from ImageManager import ImageManager, OfflineImage, OnlineImage
 
 # Create an ImageManager instance
-img_manager = ImageManager(base_location='./images') # Optional for now
+img_manager = ImageManager(base_location='./images') # Passing of base path optional for now
 
 # Add an offline image
 offline_img_index = img_manager.add(OfflineImage, path='./path/to/image.jpg')
