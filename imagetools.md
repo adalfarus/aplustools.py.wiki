@@ -23,7 +23,7 @@ This module provides a set of classes and methods to manage images both locally 
 
 ### OnlineImage
 
-`OnlineImage` extends `OfflineImage` to represent an image accessible via a URL.
+`OnlineImage` extends `OfflineImage` to represent an image accessible via a URL. In the future this will accept and use requests.session for better connection pooling
 
 #### Methods
 
