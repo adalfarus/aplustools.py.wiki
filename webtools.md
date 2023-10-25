@@ -42,7 +42,7 @@ A class providing search functionalities through various providers like Google, 
 Executes a search on Google and returns the first crawlable URL found for the given queries.
 
 ```python
-def google_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[List]=None) -> Optional[str]:
+def google_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[str]:
     ...
 ```
 
@@ -50,7 +50,7 @@ def google_provider(self, queries: Union[str, List[str]], blacklisted_websites: 
 Utilizes the DuckDuckGo Instant Answer API to execute a search and return results.
 
 ```python
-def _duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[List]=None) -> Optional[Union[bool, str]]:
+def _duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[Union[bool, str]]:
     ...
 ```
 
@@ -58,7 +58,7 @@ def _duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websi
 Executes a search on DuckDuckGo using the `duckduckgo_search` library and returns the first crawlable URL found for the given queries.
 
 ```python
-def duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[List]=None) -> Optional[str]:
+def duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[str]:
     ...
 ```
 
@@ -66,7 +66,7 @@ def duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websit
 Executes a search on Bing and returns the first crawlable URL found for the given queries.
 
 ```python
-def bing_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[List]=None) -> Optional[str]:
+def bing_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[str]:
     ...
 ```
 
