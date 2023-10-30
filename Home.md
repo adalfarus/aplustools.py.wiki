@@ -38,3 +38,14 @@ database_instance = aplustools.database.SomeClass()
 webtools_instance = aplustools.webtools.SomeClass()
 imagetools_instance = aplustools.imagetools.SomeClass()
 ```
+
+Others, like adultswork will have to be imported specifically, like this:
+
+```python
+from aplustools import adultswork
+import aplustools.childsplay as csp
+
+# Access sub-modules
+enhancedStringInstance = adultswork.EnhancedString("Hello")
+importer = csp.ImportClass()
+```
