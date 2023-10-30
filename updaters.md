@@ -87,3 +87,29 @@ update_status = updater.receive_update_status()
 # Initiate the update process
 update_result = updater.update(path="/path/to/software", zip_path="/path/to/zip", version="1.0.0", author="username", repo_name="repository")
 ```
+# Preparing Your Release
+
+1. **Compile Your Project**:
+   - Ensure your program is compiled and ready for distribution.
+
+2. **Create a Zip Archive**:
+   - Package the compiled program into a zip archive for easy distribution.
+
+3. **Naming Conventions**:
+   - Your release and/or tag should follow this naming convention: `v[version_number]`. For instance, the first release could be tagged as `v1.0.0`.
+   - It's important to note that the version number should be a number. Any non-integer values like 1.a12 are not valid, when using the included version comparison functions.
+
+4. **Prepare the Zip Archive**:
+   - The zip archive should be named following this pattern: `[shortform_of_platform_in_lowercase]-[version_number_without_the_v].zip`. For instance, a release for Windows version 1.0.0 would be named `win-1.0.0.zip`.
+
+# Configuring GitHub Repository
+
+1. **Repository Visibility**:
+   - Your GitHub repository needs to be public for this process to work. However, if you wish to keep your source code private, you can create a separate repository solely for the compiled program and the releases.
+
+2. **Creating a New Release**:
+   - Navigate to the 'Releases' tab on your GitHub repository page.
+   - Click on 'Draft a new release'.
+   - Fill out the Tag version, Release title, and description fields in accordance with the naming conventions and details of the release.
+   - Attach the prepared zip archive by dragging and dropping or selecting it from your machine.
+   - Click on 'Publish release' to make the release publicly available.
