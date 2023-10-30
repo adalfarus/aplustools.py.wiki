@@ -1,4 +1,4 @@
-Welcome to the aplustools wiki!
+Welcome to the aplustools wiki! Please remember, that any info posted here is for the latest commit of the repository, not the latest release. If you want the latest patches, follow the cloning and manual installation instructions in the README.md.
 
 ## Module Imports
 
