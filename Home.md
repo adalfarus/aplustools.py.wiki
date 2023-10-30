@@ -39,7 +39,7 @@ webtools_instance = aplustools.webtools.SomeClass()
 imagetools_instance = aplustools.imagetools.SomeClass()
 ```
 
-Others, like adultswork will have to be imported specifically, like this:
+Others, like adultswork or childsplay will have to be imported specifically, like this:
 
 ```python
 from aplustools import adultswork
