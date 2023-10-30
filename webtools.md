@@ -75,37 +75,37 @@ def bing_provider(self):
 - `..._search`: The basic search function usually has this syntax
 -> 
 ```python
-        def ..._search(
-                query: str, 
-                user_agent: str, 
-                num_results: Optional[int]=10
-        ) -> Generator[Dict[str, str], None, None]:
+def ..._search(
+        query: str, 
+        user_agent: str, 
+        num_results: Optional[int]=10
+) -> Generator[Dict[str, str], None, None]:
 ```
 
 - `perform_search`: A fleshed out function, that can be used without much code. It usually has this syntax
 -> 
 ```python
-        def perform_search(
-                query: str, 
-                num_results: Optional[Union[int, None]]=10, 
-                batch_size: Optional[int]=10, 
-                check: Optional[bool]=True, 
-                blacklisted_websites: Optional[list]=None
-        ) -> List[str]:
+def perform_search(
+        query: str, 
+        num_results: Optional[Union[int, None]]=10, 
+        batch_size: Optional[int]=10, 
+        check: Optional[bool]=True, 
+        blacklisted_websites: Optional[list]=None
+) -> List[str]:
 ```
 
 - `search_queries`: A more complex version of the perform_search function. It can do everything it can and more at the cost of more code. The syntax is mostly
 ->
 ```python
-        def search_queries(
-                queries: Union[str, List[str]], 
-                num_results: int, 
-                batch_size: Optional[int]=10, 
-                blacklisted_websites: Optional[list]=None, 
-                per_query: Optional[bool]=True, 
-                sort_per_query: Optional[bool]=False, 
-                check: Optional[bool]=True
-        ) -> Union[List[str], List[List[str]]]:
+def search_queries(
+        queries: Union[str, List[str]], 
+        num_results: int, 
+        batch_size: Optional[int]=10, 
+        blacklisted_websites: Optional[list]=None, 
+        per_query: Optional[bool]=True, 
+        sort_per_query: Optional[bool]=False, 
+        check: Optional[bool]=True
+) -> Union[List[str], List[List[str]]]:
 ```
 
 ## Usage Examples
