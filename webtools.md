@@ -39,48 +39,52 @@ def is_crawlable(url: str) -> bool:
 A class providing search functionalities through various providers like Google, DuckDuckGo, and Bing.
 
 #### `google_provider` Method
-Executes a search on Google and returns the first crawlable URL found for the given queries.
+Container for google search functions.
 
 ```python
-def google_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[str]:
+def google_provider(self):
     ...
 ```
 
 #### `duckduckgo_provider` Method
-Utilizes the DuckDuckGo Instant Answer API to execute a search and return results.
+Container for duckduckgo search functions, which utilize the DuckDuckGo Instant Answer API to execute a search and return results.
 
 ```python
-def duckduckgo_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[Union[bool, str]]:
+def duckduckgo_provider(self):
     ...
 ```
 
 #### `duckduckgo_search_provider` Method
-Executes a search on DuckDuckGo using the `duckduckgo_search` library and returns the first crawlable URL found for the given queries.
+Container for duckduckgo search functions, using the `duckduckgo_search` library.
 
 ```python
-def duckduckgo_search_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[str]:
+def duckduckgo_search_provider(self):
     ...
 ```
 
 #### `bing_provider` Method
-Executes a search on Bing and returns the first crawlable URL found for the given queries.
+Container for bing search functions.
 
 ```python
-def bing_provider(self, queries: Union[str, List[str]], blacklisted_websites: Optional[list]=None) -> Optional[str]:
+def bing_provider(self):
     ...
 ```
 
 ### All the above providers have the same 3 functions to use, with a slight difference:
+
 - `..._search`: The basic search function usually has this syntax
--> ```python
+-> 
+```python
         def ..._search(
                 query: str, 
                 user_agent: str, 
                 num_results: Optional[int]=10
         ) -> Generator[Dict[str, str], None, None]:
 ```
+
 - `perform_search`: A fleshed out function, that can be used without much code. It usually has this syntax
--> ```python
+-> 
+```python
         def perform_search(
                 query: str, 
                 num_results: Optional[Union[int, None]]=10, 
@@ -89,8 +93,10 @@ def bing_provider(self, queries: Union[str, List[str]], blacklisted_websites: Op
                 blacklisted_websites: Optional[list]=None
         ) -> List[str]:
 ```
+
 - `search_queries`: A more complex version of the perform_search function. It can do everything it can and more at the cost of more code. The syntax is mostly
--> ```python
+->
+```python
         def search_queries(
                 queries: Union[str, List[str]], 
                 num_results: int, 
