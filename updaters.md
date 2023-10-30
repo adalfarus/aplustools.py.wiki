@@ -33,11 +33,25 @@ Returns a tuple containing two version strings, or a tuple of None, None in case
 def compare_release_numbers(self, release_version: str, release_version_2: str) -> Optional[str]:
 ```
 
+Compares two release number strings.
+
+- `release_version` (str): A version string e.g. `1.0.0`.
+- `release_version_2` (str): Another version string e.g. `1.2.0`.
+
+Returns the bigger version string, or a None, if both are equal. In the given examples it would give back `1.2.0`.
+
 #### `compare_release_numbers_diff` Method
 
 ```python
 def compare_release_numbers_diff(self, release_version: str, release_version_2: str, join: Optional[bool]=True) -> Union[str, List[int]]:
 ```
+
+Compares two release number strings.
+
+- `release_version` (str): A version string e.g. `1.0.0`.
+- `release_version_2` (str): Another version string, that is preferribly bigger, so you don't end up with negative results e.g. `1.2.0`.
+
+Returns the difference in the version. In the given examples it would give back either `0.2.0` if join is true, otherwise `[0, 2, 0]`.
 
 #### `receive_update_status` Method
 
