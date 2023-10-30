@@ -27,6 +27,18 @@ Fetches the latest version of the software from the specified GitHub repository.
 
 Returns a tuple containing two version strings, or a tuple of None, None in case of an error.
 
+#### `compare_release_numbers` Method
+
+```python
+def compare_release_numbers(self, release_version: str, release_version_2: str) -> Optional[str]:
+```
+
+#### `compare_release_numbers_diff` Method
+
+```python
+def compare_release_numbers_diff(self, release_version: str, release_version_2: str, join: Optional[bool]=True) -> Union[str, List[int]]:
+```
+
 #### `receive_update_status` Method
 
 ```python
@@ -73,19 +85,25 @@ Returns the path to the temporary directory on the system.
 ## Usage Examples
 
 ```python
-from gitupdater import gitupdater
+from aplustools.updaters import gitupdater
+import threading
 
 # Create a gitupdater object
-updater = gitupdater()
+updater = gitupdater("exe")
 
 # Get the latest version of the software from GitHub
-latest_version = updater.get_latest_version(author="username", repo_name="repository")
+latest_version_tuple = updater.get_latest_version(author="username", repo_name="repository")
+
+# Define the arguments for the update method
+update_args = 
+
+# Initiate the update process
+_, _, update_result = updater.update(path="/path/to/software", zip_path="/path/to/zip", version="1.0.0", author="username", repo_name="repository", non_blocking=True)
 
 # Receive update status
 update_status = updater.receive_update_status()
-
-# Initiate the update process
-update_result = updater.update(path="/path/to/software", zip_path="/path/to/zip", version="1.0.0", author="username", repo_name="repository")
+for i in update_status:
+    print(i)
 ```
 # Preparing Your Release
 
