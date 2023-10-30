@@ -50,6 +50,7 @@ Compares two release number strings.
 
 - `release_version` (str): A version string e.g. `1.0.0`.
 - `release_version_2` (str): Another version string, that is preferribly bigger, so you don't end up with negative results e.g. `1.2.0`.
+- `join` (bool): A boolean that controls, if the number list should be joined with dots, to form a version string.
 
 Returns the difference in the version. In the given examples it would give back either `0.2.0` if join is true, otherwise `[0, 2, 0]`.
 
@@ -71,7 +72,8 @@ Returns a generator yielding progress values and a success status.
 ```python
 def update(self, path: str, zip_path: str, version: str, author: str, 
            repo_name: str, gui_toggle: bool=False, cmd_toggle: bool=False, 
-           host: str="localhost", port: int=5000) -> Union[Tuple[bool, None, int], Tuple[bool, Exception, int]]:
+           host: str="localhost", port: int=5000, non_blocking: Optional[bool]=False
+) -> Union[Tuple[bool, None, int], Tuple[bool, Exception, int]]:
 ```
 
 Initiates the update process by executing the appropriate updater script (exe or py) based on the version, GUI, and CMD toggles.
