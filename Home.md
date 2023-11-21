@@ -50,4 +50,4 @@ enhancedStringInstance = adultswork.EnhancedString("Hello")
 importer = csp.ImportClass()
 ```
 
-Note: Each module has a function called local_test, this just test the module. The test cases are often the examples on the wiki.
+Note: Each module has a function called local_test, this just tests the module. The test cases are often the examples on the wiki.
