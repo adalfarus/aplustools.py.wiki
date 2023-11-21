@@ -4,7 +4,7 @@ The `updaters` module, facilitates updating a software project hosted on 3rd par
 
 ### `vNum` Class
 
-The `vNum` class makes it easy to compare version numbers, with regular math operations, like >, <, ==, etc. trough dunder methods that wrap the from packaging.version module. In all of the math operations, passing a regular string, as the second version number, is valid.
+The `vNum` class makes it easy to compare version numbers, with regular math operations, like >, <, ==, etc. trough dunder methods that wrap the packaging.version module. In all of the math operations, passing a regular string, as the second version number, is valid.
 
 #### `__init__` Method
 
