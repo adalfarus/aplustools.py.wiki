@@ -12,7 +12,7 @@ The `vNum` class makes it easy to compare version numbers, with regular math ope
 def __init__(self, number: str):
 ```
 
-- `number` (str): Specifies the version number of the class.
+- `number` (str): Specifies the version number of the instance.
 
 ### `gitupdater` Class
 
