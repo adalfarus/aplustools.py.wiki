@@ -2,6 +2,18 @@ The `updaters` module, facilitates updating a software project hosted on 3rd par
 
 ## Classes and Functions
 
+### `vNum` Class
+
+The `vNum` class makes it easy to compare version numbers, with regular math operations, like >, <, ==, etc. trough dunder methods that wraps the from packaging.version module. In all of the math operations, passing a regular string, as the second version number, is valid.
+
+#### `__init__` Method
+
+```python
+def __init__(self, number: str):
+```
+
+- `number` (str): Specifies the version number of the class.
+
 ### `gitupdater` Class
 
 The `gitupdater` class facilitates updating a software project hosted on a GitHub repository by fetching the latest release version from the repository and updating the local version accordingly. This module provides an organized way to handle software updates seamlessly. It is the primary component in this module (for now, Jenkins and other 3rd party websites will be added in the future) that handles software update operations.
