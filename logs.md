@@ -8,16 +8,16 @@ The `Logger` class provides a way to log messages to a specified file and option
 
 #### Initialization:
 ```python
-logger = Logger(filename="Default.log", show_time=True, print_log_to_stdout=True)
+logger = Logger(log_filename="Default.log", include_timestamp=True, print_log_to_stdout=True, *_, **__)
 ```
 
-- `filename` (str): The name of the log file to which messages will be logged.
-- `show_time` (bool): Whether to prefix logged messages with a timestamp.
+- `log_filename` (str): The name of the log file to which messages will be logged.
+- `include_timestamp` (bool): Whether to prefix logged messages with a timestamp.
 - `print_log_to_stdout` (bool): Whether to also log messages to stdout alongside the log file.
 
 #### Methods:
 
-- `_add_timestamp(message: str) -> str`: Adds a timestamp to the message if `show_time` is True.
+- `_add_timestamp(message: str) -> str`: Adds a timestamp to the message if `include_timestamp` is True.
 - `log(message: str)`: Logs a message to the file and optionally to stdout.
 - `_write_to_stdout(message: str)`: Writes message to stdout.
 - `close()`: Closes the log file and restores the original stdout, if overwritten. The __del__ dunder method also points to this.
@@ -28,20 +28,20 @@ The `PrintLogger` class extendst the `Logger` class with a way to capture messag
 
 #### Initialization:
 ```python
-logger = PrintLogger(filename="Default.log", show_time=True, capture_print=True, 
-                overwrite_print=True, print_passthrough=True, print_log_to_stdout=True)
+logger = PrintLogger(log_filename="Default.log", include_timestamp=True, capture_stdout=True, 
+                overwrite_stdout=True, stdout_passthrough=True, print_log_to_stdout=True, *_, **__)
 ```
 
-- `filename` (str): The name of the log file to which messages will be logged.
-- `show_time` (bool): Whether to prefix logged messages with a timestamp.
-- `capture_print` (bool): Whether to capture and log messages printed to stdout.
-- `overwrite_print` (bool): Whether to overwrite the standard print function.
-- `print_passthrough` (bool): Whether to pass through the print statements to stdout while logging.
+- `log_filename` (str): The name of the log file to which messages will be logged.
+- `include_timestamp` (bool): Whether to prefix logged messages with a timestamp.
+- `capture_stdout` (bool): Whether to capture and log messages printed to stdout.
+- `overwrite_stdout` (bool): Whether to overwrite the standard print function.
+- `stdout_passthrough` (bool): Whether to pass through the print statements to stdout while logging.
 - `print_log_to_stdout` (bool): Whether to also log messages to stdout alongside the log file.
 
 #### Methods:
 
-- `_add_timestamp(message: str) -> str`: Adds a timestamp to the message if `show_time` is True.
+- `_add_timestamp(message: str) -> str`: Adds a timestamp to the message if `include_timestamp` is True.
 - `log(message: str)`: Logs a message to the file and optionally to stdout.
 - `_check_content(content: str)`: Checks the content from stdout traffic.
 - `_write_to_stdout(message: str)`: Writes message to stdout.
@@ -55,30 +55,33 @@ The `TypeLogger` class inherits from the `PrintLogger` class and adds types to t
 
 #### Initialization:
 ```python
-logger = TypeLogger(filename="Default.log", show_time=True, capture_print=True, 
-                overwrite_print=True, show_type=True, cassify_type_func=classify_type_stan, 
-                print_passthrough=True, print_log_to_stdout=True, use_type=True, cu_type=LogType.ANY)
+logger = TypeLogger(log_filename="Default.log", include_timestamp=True, capture_stdout=True, 
+                overwrite_stdout=True, stdout_passthrough=True, print_log_to_stdout=True, 
+                display_message_type=True, message_type_classifier=classify_type_stan, 
+                classify_message_type=True, enable_type_system=True, write_type=True, 
+                current_display_type=LogType.ANY, current_logging_type=LogType.ANY, *_, **__)
 ```
 
-- `filename` (str): The name of the log file to which messages will be logged.
-- `show_time` (bool): Whether to prefix logged messages with a timestamp.
-- `capture_print` (bool): Whether to capture and log messages printed to stdout.
-- `overwrite_print` (bool): Whether to overwrite the standard print function.
-- `show_type` (bool): Whether to show the type in terminal and logs.
-- `cassify_type_func` (function): A function that classifies messages and gives them a type.
-- `print_passthrough` (bool): Whether to pass through the print statements to stdout while logging.
+- `log_filename` (str): The name of the log file to which messages will be logged.
+- `include_timestamp` (bool): Whether to prefix logged messages with a timestamp.
+- `capture_stdout` (bool): Whether to capture and log messages printed to stdout.
+- `overwrite_stdout` (bool): Whether to overwrite the standard print function.
+- `stdout_passthrough` (bool): Whether to pass through the print statements to stdout while logging.
 - `print_log_to_stdout` (bool): Whether to also log messages to stdout alongside the log file.
-- `use_type` (bool): If this isn't enabled types will never be used.
-- `cu_type` (LogType): Which Type(s) to filter out.
+- `display_message_type` (bool): Whether to show the type in terminal and logs.
+- `message_type_classifier` (function): A function that classifies messages, gives them a type, and optionally a sub-string to remove.
+- `classify_message_type` (bool): Weather to use the message_type_classifier.
+- `enable_type_system` (bool): If this isn't enabled types will never be used.
+- `write_type` (bool): Whether to show the type in the logs (Condition on top of display_message_type).
+- `current_display_type` (LogType): Which Type(s) to filter out for stdout.
+- `current_logging_type` (LogType): Which Type(s) to filter out for logging.
 
 #### Methods:
 
-- `classify_type_func(...)`: Property functions.
-- `cu_type(...)`: Property functions.
-- `_add_type(message: str) -> str:`: Extends the _add_timestamp method.
-- `_add_timestamp(message: str) -> str`: Adds a timestamp to the message if `show_time` is True and calls the _add_type method, if show_type is True.
-- `log(message: str)`: Logs a message to the file and optionally to stdout.
-- `_check_content(content: str)`: Checks the content from stdout traffic.
+- `_add_type(message: str, log_type: Optional[Type[LogType]]=None) -> str:`:
+- `_add_timestamp(message: str) -> str`: Adds a timestamp to the message if `include_timestamp` is True.
+- `log(message: str, type: Type[LogType]=LogType.NONE)`: Logs a message to the file and optionally to stdout with a type.
+- `_check_content(content: str)`: Checks the content from stdout traffic and executes the _add_type method.
 - `_write_to_stdout(message: str)`: Writes message to stdout.
 - `write(message: str)`: Original write, here to catch any stdout traffic.
 - `flush()`: Handles the flush command by doing nothing.
