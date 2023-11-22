@@ -87,6 +87,14 @@ logger = TypeLogger(log_filename="Default.log", include_timestamp=True, capture_
 - `flush()`: Handles the flush command by doing nothing.
 - `close()`: Closes the log file and restores the original stdout, if overwritten.
 
+### FullTypeLogger
+
+The `FullTypeLogger` class is here to implement a full type system on top of the print system
+    Please do not use it however, as it's quite complex - Use it as an inspiration for your
+    own logger subclass instead. This doesn't inherit from anything, to focus on making a good
+    logger instead on compatibility. The aim is to be better than the default logger. This also
+    acts as an inspiration for the normal TypeLogger.
+
 ## Functions
 
 ### overwrite_logtype()
