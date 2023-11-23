@@ -38,6 +38,7 @@ updater_instance = aplustools.updaters.SomeClass()
 log_instance = aplustools.logs.SomeClass()
 environment_instance = aplustools.environment.SomeClass()
 database_instance = aplustools.database.SomeClass()
+system_instance = aplustools.system.SomeClass()
 webtools_instance = aplustools.webtools.SomeClass()
 imagetools_instance = aplustools.imagetools.SomeClass()
 ```
