@@ -17,10 +17,13 @@ Here are the sub-modules imported in `__init__.py` of the `aplustools` module:
 4. **Database Module (`database`)**:
    - This module contains tools and utilities for interacting with databases, performing queries, and managing data.
 
-5. **WebTools Module (`webtools`)**:
+5. **System Module (`system`)**:
+   - This module contains tools to get system information, such as theme, version and more.
+
+6. **WebTools Module (`webtools`)**:
    - This module provides various tools and utilities for interacting with web resources, APIs, or performing HTTP requests and responses.
 
-6. **ImageTools Module (`imagetools`)**:
+7. **ImageTools Module (`imagetools`)**:
    - This module contains tools and utilities for processing, analyzing, or manipulating images.
 
 ## Usage
