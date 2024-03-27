@@ -87,3 +87,75 @@ parser.parse_cli()
 In this example, `ArguMint` is used to parse command line arguments for a `build file` command. It associates the `build_file` function with the `build.file` path in the command structure. When the user enters the corresponding command, `ArguMint` automatically parses the arguments and executes the `build_file` function with the parsed arguments.
 
 # timid
+
+This module provides several classes for time tracking, each using different functions from Python's standard library to measure time. The classes are designed for various use cases, such as benchmarking or monitoring the duration of tasks.
+
+## Classes
+
+### TimidTimer
+
+A simple timer using `timeit.default_timer` for general-purpose time tracking.
+
+#### Methods
+- **start**: Starts the timer.
+- **end**: Stops the timer and returns the elapsed time as a `timedelta`.
+- **tick**: Returns the time elapsed since the last tick or start.
+- **tock**: Returns the time elapsed since the last tock or start.
+
+#### Static Methods
+- **test_delay**: Returns the delay introduced by the timer itself.
+- **time**: Returns the current time from `default_timer`.
+
+### TimidTimer2
+
+Similar to `TimidTimer` but uses `time.perf_counter_ns` for more precise measurements.
+
+### NormalTimer
+
+A timer class that uses `time.time` for measuring elapsed time, suitable for real-time tracking.
+
+#### Methods
+- **start**: Starts the timer.
+- **round**: Returns the time elapsed since the last call to `round` or `start`.
+- **stop**: Stops the timer and returns the elapsed time.
+
+### LazyTimer
+
+A timer class that uses `time.monotonic_ns` to avoid issues with system clock changes.
+
+#### Methods
+- **start**: Starts the timer.
+- **round**: Returns the time elapsed since the last call to `round` or `start`.
+- **stop**: Stops the timer and returns the elapsed time.
+
+### Timer
+
+A general timer class with configurable output formatting. At the moment this class doesn't work and will raise a NotImplementedError.
+
+#### Methods
+- **start**: Starts the timer.
+- **tick**: Returns the time elapsed since the last tick or start.
+- **tock**: Returns the time elapsed since the last tock or start.
+- **end**: Stops the timer and returns the elapsed time.
+
+## Usage Examples
+
+### TimidTimer Example
+```python
+timer = TimidTimer()
+timer.start()
+# Perform some operations
+elapsed_time = timer.end()
+print(f"Elapsed time: {elapsed_time}")
+```
+
+### NormalTimer Example
+```python
+timer = NormalTimer()
+timer.start()
+# Perform some operations
+elapsed_time = timer.stop()
+print(f"Elapsed time: {elapsed_time}")
+```
+
+These classes provide a convenient and flexible way to measure execution time in Python applications, each optimized for specific timing needs. The `TimidTimer` and `TimidTimer2` are suitable for high-resolution timing, while `NormalTimer` and `LazyTimer` offer more straightforward interfaces for everyday timing tasks.
