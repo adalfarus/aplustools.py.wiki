@@ -282,3 +282,60 @@ image_manager.execute_func(1, "apply_blur", ksize=(5, 5))  # Apply blur to the s
 image_manager.execute_func(0, "save_image_to_disk", file_path="./images/first_image.png")
 image_manager.execute_func(1, "save_image_to_disk", file_path="./images/second_image.png")
 ```
+
+# updaters
+
+This module provides tools for managing software updates and version comparisons, particularly useful for applications requiring automated updates from a GitHub repository.
+
+## Classes
+
+### VersionNumber
+
+Handles version comparison operations using semantic versioning.
+
+#### Methods
+- **__init__(number: str)**: Initializes with a version number string.
+- Comparison operations: `__eq__`, `__ne__`, `__lt__`, `__le__`, `__gt__`, `__ge__` for comparing with other version numbers.
+
+### GithubUpdater
+
+Manages the update process by connecting to a GitHub repository and handling update operations.
+
+#### Methods
+- **__init__(author: str, repo_name: str, version: Literal["exe", "py"])**: Initializes with details of the GitHub repository.
+- **get_latest_release_title_version() -> Union[None, str]**: Retrieves the latest release version from the GitHub repository.
+- **get_latest_tag_version() -> Union[None, str]**: Retrieves the latest tag version from the GitHub repository.
+- **receive_update_status() -> UpdateStatusGenerator**: Returns a generator for receiving update status.
+- **update(path: str, zip_path: str, repo_version: str, implementation: Literal["gui", "cmd", "none"], host: str, port: int, non_blocking: bool, wait_for_connection: bool) -> Union[Tuple[bool, None, int], Tuple[bool, Exception, int], threading.Thread]**: Initiates the update process.
+
+## Utility Functions
+
+- **local_test()**: Demonstrates how to use the `GithubUpdater` class to perform an update.
+
+## Usage
+
+This module is particularly useful for applications that require automated updates and version management. Using `GithubUpdater`, applications can check for the latest versions on GitHub, download updates, and apply them. The `VersionNumber` class offers a convenient way to handle and compare semantic version numbers.
+
+### Example
+```python
+# Create an instance of GithubUpdater
+updater = GithubUpdater("YourGitHubUsername", "YourRepositoryName", "py")
+
+# Check for the latest version
+latest_version = updater.get_latest_tag_version()
+
+# Compare with the current version
+current_version = "1.0.0"  # Example current version
+if VersionNumber(latest_version) > current_version:
+    # Perform the update
+    print("Update available. Starting update process.")
+    update_thread = updater.update("/path/to/update", "/path/to/zip", latest_version, "none", "localhost", 5000, True, True)
+    update_thread.start()
+    for progress in updater.receive_update_status():
+        print(f"Update progress: {progress}%")
+    update_thread.join()
+else:
+    print("No update necessary.")
+```
+
+In this example, the `GithubUpdater` checks for the latest version on a specified GitHub repository. If the latest version is greater than the current version, it starts the update process, downloads the update, and reports the progress.
