@@ -1,7 +1,3 @@
-It looks like you've made significant changes to the `aplustools` package, particularly in the way the modules are imported and organized. Your documentation should reflect these updates. Here's a refreshed version of the documentation to align with the changes in version 1.4.7:
-
----
-
 # Welcome to the aplustools wiki!
 
 Please note that the information here corresponds to the latest commit of the repository, not necessarily the latest release. For the most recent patches, follow the cloning and manual installation instructions in the README.md. This documentation is current as of version 1.4.7.
