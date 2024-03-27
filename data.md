@@ -115,7 +115,7 @@ A versatile manager for handling multiple image objects.
 
 #### Methods
 - **__init__(base_location: Optional[str], use_async: bool)**: Sets up the Image Manager with options for storage location and asynchronous operations.
-- **add_image(image_class, *args, **kwargs) -> int**: Adds an image to the manager, returning its index.
+- **add_image(image_class, ★args, ★★kwargs) -> int**: Adds an image to the manager, returning its index.
 - **remove_image(index: int)**: Removes an image based on its index.
 - **execute_func(index: int, function, *args, **kwargs)**: Executes a function on a specific image.
 - *Other methods for bulk operations on images, asynchronous additions, and removals.*
