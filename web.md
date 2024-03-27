@@ -1,3 +1,5 @@
+# webtools (old documentation for 0.1.3.9)
+
 The `webtools` module is geared towards providing utilities for web-related operations such as searching, checking URLs, and getting user-agent strings among others. The module leverages various libraries including `requests`, `beautifulsoup4`, and `duckduckgo_search` to deliver these functionalities.
 
 ## Classes and Functions
