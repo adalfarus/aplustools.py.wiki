@@ -21,7 +21,7 @@ The database module provides a simplified interface for interacting with databas
 The following example demonstrates how to use the `DBManager` class to interact with an SQLite database:
 
 ```python
-from aplustools.database import DBManager
+from aplustools.data.database import DBManager
 
 # Create a new DBManager instance, connecting to my_db.db
 my_db = DBManager("./my_db.db")
@@ -85,7 +85,7 @@ A class designed for generating random test data.
 The following example demonstrates how to use the `TestDataGenerator` class to generate random test data for different purposes:
 
 ```python
-from aplustools.data import TestDataGenerator
+from aplustools.data.faker import TestDataGenerator
 
 # Create an instance of TestDataGenerator
 test_data = TestDataGenerator()
@@ -103,4 +103,83 @@ print(f"Random Address: {test_data.generate_random_address()}")
 print(f"Random Birth Date: {test_data.generate_random_birth_date()}")
 ```
 
-In this example, we use the `TestDataGenerator` to create various random data points, which can be helpful for testing databases, forms, or any other systems requiring mock data.
+# imagetools
+
+This advanced module is designed for extensive image manipulation, handling both offline and online images. It supports various operations such as downloading, processing, transforming, and saving images.
+
+## Classes
+
+### ImageManager
+
+A versatile manager for handling multiple image objects.
+
+#### Methods
+- **__init__(base_location: Optional[str], use_async: bool)**: Sets up the Image Manager with options for storage location and asynchronous operations.
+- **add_image(image_class, *args, **kwargs) -> int**: Adds an image to the manager, returning its index.
+- **remove_image(index: int)**: Removes an image based on its index.
+- **execute_func(index: int, function, *args, **kwargs)**: Executes a function on a specific image.
+- *Other methods for bulk operations on images, asynchronous additions, and removals.*
+
+### OfflineImage
+
+Handles image operations for locally stored or byte-based images.
+
+#### Methods
+- **__init__(data: Optional[Union[str, bytes]], path: Optional[str], _use_async: bool, base_location: Optional[str], original_name: Optional[str])**: Initializes with either raw data or a file path.
+- **load_image_from_data()**: Converts stored data into a Pillow image object.
+- **save_image_to_disk(file_path: Optional[str])**: Saves the current image to disk.
+- **resize_image(new_size: Tuple[int, int], resample)**: Resizes the image to the given size.
+- **rotate_image(degrees: float, expand: bool)**: Rotates the image by the specified degree.
+- **crop_image(crop_rectangle: Tuple[int, int, int, int])**: Crops the image.
+- **convert_to_grayscale()**: Converts the image to grayscale.
+- **apply_filter(filter_type)**: Applies a specified filter to the image.
+- *And more, including saving in different formats, base64 conversions, etc.*
+
+### OnlineImage
+
+Extends `OfflineImage` with functionalities for handling web-based images.
+
+#### Methods
+- **__init__(current_url: Optional[str], base_location: str, one_time: bool, _use_async: bool)**: Initialized with an online image URL.
+- **download_image()**: Downloads the image from the specified URL.
+- **download_logo_image()**: Specific method for downloading logo images.
+
+### SVGCompatibleImage
+
+Specialized for handling SVG images and converting them to raster formats.
+
+#### Methods
+- **__init__(file_path_or_url, resolution: Optional[int], output_size: Optional[Tuple[int, int]], magick_path: Optional[str], _use_async: bool, base_location: Optional[str], keep_online_svg: bool)**: Handles SVG images, offering conversion and manipulation options.
+- **load_image()**: Loads the image, with special handling for SVG files.
+- **_convert_svg_to_raster()**: Converts SVG to a raster format, such as PNG.
+- *Additional methods specific to SVG handling.*
+
+## Usage
+
+The module can be used to manage a variety of image processing tasks, from simple resizing and rotation to complex operations involving online image retrieval and SVG handling. Users can add images to the `ImageManager`, apply transformations, and save them to disk. Each subclass (`OfflineImage`, `OnlineImage`, `SVGCompatibleImage`) comes with specific methods catering to different image formats and sources.
+
+```python
+from aplustools.data.imagetools import ImageManager, OfflineImage, OnlineImage, SVGCompatibleImage
+import os
+
+# Initialize ImageManager
+image_manager = ImageManager(base_location="./images")
+
+# Adding an online image
+image_manager.add_image(OnlineImage, current_url="http://example.com/image.jpg")
+
+# Adding an offline image
+image_manager.add_image(OfflineImage, path="local_image.jpg")
+
+# Manipulating images
+image_manager.execute_func(0, "resize_image", new_size=(100, 100))  # Resize first image
+image_manager.execute_func(1, "rotate_image", degrees=45)            # Rotate second image
+
+# Saving images to disk
+image_manager.execute_func(0, "save_image_to_disk", file_path="resized_image.jpg")
+image_manager.execute_func(1, "save_image_to_disk", file_path="rotated_image.jpg")
+
+# Handling SVG images
+svg_image_processor = SVGCompatibleImage("image.svg", resolution=300, output_size=(667, 800))
+svg_image_processor.save_image_to_disk(file_path="converted_image.png")
+```
