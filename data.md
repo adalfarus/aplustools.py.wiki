@@ -1,3 +1,5 @@
+# database
+
 The database module provides a simplified interface for interacting with databases. It encapsulates database connections, table creation, data insertion, and data retrieval into a convenient object-oriented interface.
 
 ## Classes
