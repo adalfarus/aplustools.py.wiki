@@ -50,3 +50,19 @@ In this example:
 # faker
 
 Description
+
+## Classes
+
+### SomeClass
+
+Description
+
+### Methods
+- `__init__(self, ...: str)`: Description
+
+## Usage
+
+The following example demonstrates how to use the `SomeClass` class to interact with ... (This is ONE example per module):
+
+```python
+```
