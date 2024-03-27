@@ -1,3 +1,17 @@
+The Package module is a comprehensive Python toolkit designed to enhance the functionality and efficiency of Python applications. This module offers a streamlined approach to various common programming tasks, aiming to reduce complexity and increase productivity for developers. It combines a set of utilities and features that cater to diverse needs, from time management to argument parsing, making it an invaluable asset in a Python programmer's arsenal.
+
+## Direct Functions
+
+In addition to its rich submodules, the Package module also includes several direct functions, which provide core functionalities:
+
+- **LazyModuleLoader**: This class is crafted for on-demand module loading, allowing Python modules to be loaded only when they're actually needed. This lazy loading approach optimizes performance, especially for applications with numerous or heavy dependencies.
+
+- **_execute_python_command**: A utility function designed to execute Python commands or scripts within the same Python environment. It's particularly useful for integrating and running Python code seamlessly, ensuring consistency across different parts of the application.
+
+- **install_dependencies_lst**: A function aimed at simplifying the process of installing a list of Python package dependencies. This automates the installation process, ensuring that all necessary libraries are in place for the application to run smoothly.
+
+- **install_dependencies**: Extends the functionality of `install_dependencies_lst` by providing a comprehensive solution for managing and installing all required dependencies for the Package module. This function ensures that all dependencies are up-to-date and correctly installed, allowing for a hassle-free setup.
+
 # argumint
 
 The `argumint` module is a powerful argument parsing utility designed for creating complex command-line interfaces (CLI). It extends the standard `argparse` library with enhanced functionality, allowing for more intricate command structures and argument validation using Pydantic.
