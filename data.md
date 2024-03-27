@@ -85,7 +85,7 @@ A class designed for generating random test data.
 The following example demonstrates how to use the `TestDataGenerator` class to generate random test data for different purposes:
 
 ```python
-from your_module import TestDataGenerator
+from aplustools.data import TestDataGenerator
 
 # Create an instance of TestDataGenerator
 test_data = TestDataGenerator()
