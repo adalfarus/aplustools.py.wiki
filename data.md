@@ -46,3 +46,7 @@ In this example:
 3. A new row of data is inserted into `my_table`, with `info1` and `info3` populating `column1` and `column2`, respectively.
 4. Data is retrieved from `my_table`, specifically from `column3`, and printed to the console.
 5. The database connection is closed using the `close` method.
+
+# faker
+
+Description
