@@ -183,3 +183,102 @@ image_manager.execute_func(1, "save_image_to_disk", file_path="rotated_image.jpg
 svg_image_processor = SVGCompatibleImage("image.svg", resolution=300, output_size=(667, 800))
 svg_image_processor.save_image_to_disk(file_path="converted_image.png")
 ```
+
+# advanced_imagetools Module
+
+This module enhances image manipulation capabilities using OpenCV, offering sophisticated image processing, transformation, and saving functionalities.
+
+## Classes
+
+### ImageManager
+
+Manages a collection of image objects, with both synchronous and asynchronous operations.
+
+#### Methods
+- **__init__(base_location: Optional[str], use_async: bool)**: Sets up the Image Manager, specifying storage location and asynchronous operation mode.
+- **add_image(image_class, ★args, ★★kwargs) -> int**: Adds a new image to the manager.
+- **remove_image(index: int)**: Removes an image by its index.
+- **execute_func(index: int, function, *args, **kwargs)**: Executes a specific function on an image.
+- *Additional methods for bulk additions/removals and asynchronous handling.*
+
+### OfflineImage
+
+Focused on handling local or byte-based images with advanced transformations.
+
+#### Methods
+- **__init__(data: Optional[Union[str, bytes]], path: Optional[str], _use_async: bool, base_location: Optional[str], original_name: Optional[str])**: Initializes with data or file path.
+- **load_image_from_data()**: Loads the image data into an OpenCV image.
+- **resize_image(new_size: Tuple[int, int])**: Resizes the image.
+- **rotate_image(degrees: float)**: Rotates the image by a given angle.
+- **crop_image(crop_rectangle: Tuple[int, int, int, int])**: Crops the image.
+- **update_image_data(img)**: Updates the stored image data after transformation.
+- **save_image_to_disk(file_path: Optional[str])**: Saves the image to the specified file path.
+- **convert_to_grayscale()**: Converts the image to grayscale.
+- **apply_blur(ksize: Tuple[int, int])**: Applies Gaussian blur to the image.
+- *Other methods including custom resize operations.*
+
+### OnlineImage
+
+Extends `OfflineImage` for online image handling.
+
+#### Methods
+- **__init__(current_url: Optional[str], base_location: str, one_time: bool, _use_async: bool)**: Initializes with an online image URL.
+- **download_image()**: Downloads an image from a given URL.
+
+### SVGCompatibleImage
+
+Handles SVG images, allowing for conversion to raster images and modifications.
+
+#### Methods
+- **__init__(file_path_or_url, resolution: Optional[int], output_size: Optional[Tuple[int, int]], magick_path: Optional[str], _use_async: bool, base_location: Optional[str], keep_online_svg: bool)**: Initializes with file path or URL and other parameters for handling SVG files.
+- **load_image()**: Loads SVG and converts it to a raster format.
+- *Additional methods for SVG specific processing.*
+
+## Utility Functions
+
+- **reduce_color_depth(image: np.ndarray, bits_per_channel: int)**: Reduces color depth of the image.
+- **remove_icc_profile(image_path: str, image_output_path: str)**: Removes the ICC profile from the image.
+- **process_and_save_as_heic(image_path: str, output_dir_path: str)**: Processes and saves an image as HEIC format.
+
+## Usage
+
+This module is suitable for more advanced image processing tasks that require OpenCV's functionality. It allows for sophisticated operations such as color depth reduction, image format conversion, and handling of different image formats like HEIC and SVG.
+
+```python
+from aplustools.data.advanced_imagetools import ImageManager, OfflineImage, OnlineImage, SVGCompatibleImage, process_and_save_as_heic
+
+# Initialize ImageManager
+image_manager = ImageManager(base_location="./images", use_async=True)
+
+# Add an online image to the manager
+image_manager.add_image(OnlineImage, current_url="http://example.com/image.jpg", one_time=True)
+
+# Add an offline image to the manager
+image_manager.add_image(OfflineImage, path="local_image.jpg")
+
+# Example of processing an offline image
+offline_image = OfflineImage(data=base64_image_str)  # Assuming 'base64_image_str' is defined
+offline_image.resize_image_custom((800, 600), cv2.INTER_LANCZOS4)
+offline_image.rotate_image(45)
+offline_image.crop_image((50, 50, 750, 550))
+offline_image.convert_to_grayscale()
+offline_image.apply_blur((5, 5))
+
+# Save the processed image to disk
+offline_image.save_image_to_disk("./processed_image.png")
+
+# Example of using SVGCompatibleImage
+svg_image_processor = SVGCompatibleImage("https://example.com/image.svg", 300, (667, 800), keep_online_svg=True)
+svg_image_processor.save_image_to_disk("./converted_image.png")
+
+# Process and save an image as HEIC format
+process_and_save_as_heic("./source_image.jpg", "./output_directory")
+
+# Perform operations on images managed by ImageManager
+image_manager.execute_func(0, "convert_to_grayscale")  # Apply grayscale conversion to the first image
+image_manager.execute_func(1, "apply_blur", ksize=(5, 5))  # Apply blur to the second image
+
+# Save changes made to images in ImageManager
+image_manager.execute_func(0, "save_image_to_disk", file_path="./images/first_image.png")
+image_manager.execute_func(1, "save_image_to_disk", file_path="./images/second_image.png")
+```
