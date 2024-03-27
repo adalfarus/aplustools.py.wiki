@@ -57,7 +57,7 @@ Description
 
 Description
 
-### Methods
+#### Methods
 - `__init__(self, ...: str)`: Description
 
 ## Usage
