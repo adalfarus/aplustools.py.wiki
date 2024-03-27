@@ -1,3 +1,5 @@
+The IO (Input/Output) module in `aplustools` serves as a robust utility for managing various input and output operations within your application. It combines the functionalities of both the `environment` and `loggers` modules, offering a comprehensive toolkit for file system management and advanced logging. This module simplifies tasks such as directory navigation, file manipulation, and setting working directories, while also providing sophisticated logging mechanisms for capturing and categorizing application logs. Whether you need to handle file operations or maintain detailed logs of your application's runtime behavior, the IO module is equipped to facilitate these processes efficiently, enhancing both the development experience and the functionality of your applications.
+
 # environment
 
 This module provides a set of tools for interacting with the file system, managing paths, and retrieving system information. It includes utilities for working directory management, path manipulation, file operations, and system info retrieval.
