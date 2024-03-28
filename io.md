@@ -21,6 +21,63 @@ This module provides a set of tools for interacting with the file system, managi
 - **is_accessible(path: str)**: Verifies if a path is accessible.
 - **is_empty_directory(path: str) -> bool**: Determines if a directory is empty.
 
+## Decorators
+
+### functionize
+
+A tool for converting class instances into dictionaries combining their public methods and attributes. The decorator transforms a class so that when instantiated, it returns a dictionary where public attributes are accessible as key-value pairs and methods can be invoked directly.
+
+#### Parameters:
+
+- **cls (class)**: The class to be transformed.
+
+#### Warning
+
+This decorator is experimental. It's currently in development and might not work as expected in all scenarios.
+
+#### Usage
+
+```python
+@functionize
+class MyClass:
+    def __init__(self, value):
+        self.value = value
+
+    def greet(self):
+        return f"Hello, value is {self.value}"
+
+instance_dict = MyClass(42)
+print(instance_dict['value'])  # Access attribute
+print(instance_dict['greet']())  # Call method
+```
+
+### strict
+
+A tool designed to enforce encapsulation in Python classes. It wraps a class in a cover class, which exposes only the public attributes and methods of the original class, disallowing direct access to its private members.
+
+#### Parameters:
+
+- **cls (class)**: The class to be transformed.
+
+#### Usage
+
+```python
+@strict
+class MyClass:
+    def __init__(self):
+        self.public_attr = "Public"
+        self._private_attr = "Private"
+
+    def public_method(self):
+        return "This is public"
+
+instance = MyClass()
+print(instance.public_attr)  # Accessible
+print(instance.public_method())  # Accessible
+# instance._private_attr  # Would raise AttributeError
+```
+
+
 ## Classes
 
 ### Path
