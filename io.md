@@ -59,6 +59,18 @@ A tool designed to enforce encapsulation in Python classes. It wraps a class in 
 
 - **cls (class)**: The class to be transformed.
 
+#### Warning
+
+This decorator doesn't work with subclasses. Only the BaseClass will be strict and the subclasses won't be able to access any private attributes. Also if ever needed you can "easily" circumvent the cover class like this: 
+```python
+cover_instance = Instance()
+bound_method = cover_instance.public_method
+original_object = bound_method.__self__  # Only works with methods that aren't static or classmethods or simply a method that has a reference to self
+private_member = original_object._private_member
+
+print(private_member)
+```
+
 #### Usage
 
 ```python
