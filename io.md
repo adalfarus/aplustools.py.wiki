@@ -65,10 +65,10 @@ This decorator doesn't work with subclasses. Only the BaseClass will be strict s
 ```python
 cover_instance = Instance()
 bound_method = cover_instance.public_method
-original_object = bound_method.__self__  # This is only applicable to methods that are neither static nor classmethods.
-private_member = original_object._private  # Static methods don't have a reference to the original object/class at all
-                                             # And classmethods only have a reference to the original class which doesn't get
-print(private_member)                          # Affected by the strict decorator.
+original_object = bound_method.__self__  # This approach is only applicable to instance methods, which are neither static nor class methods.
+private_member = original_object._private  # Static methods do not have a reference to an instance of the class (the 'self' object), as they belong to the class itself.
+                                           # Class methods have a reference to the class ('cls'), not to any particular instance, so they cannot access instance-specific attributes.
+print(private_member)                      # This means that for static and class methods, accessing instance-specific data like '__self__' or instance-private members is not possible.
 ```
 
 #### Usage
