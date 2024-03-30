@@ -61,7 +61,7 @@ A tool designed to enforce encapsulation in Python classes. It wraps a class in 
 
 #### Warning
 
-This decorator doesn't work with subclasses. Only the BaseClass will be strict so the subclasses won't be able to access any private attributes from it. Also if ever needed you can "easily" circumvent the cover class like this: 
+This decorator doesn't work with subclasses. Only the BaseClass will be strict so the subclasses won't be able to access any private attributes from it. Also, if ever needed you can "easily" circumvent the cover class like this: 
 ```python
 cover_instance = Instance()
 bound_method = cover_instance.public_method
