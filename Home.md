@@ -1,6 +1,6 @@
 # Welcome to the aplustools wiki!
 
-Please note that the information here corresponds to the latest commit of the repository, not necessarily the latest release. For the most recent patches, follow the cloning and manual installation instructions in the README.md. This documentation is current as of version 1.4.7.
+Please note that the information here corresponds to the latest commit of the repository, not necessarily the latest release. For the most recent patches, follow the cloning and manual installation instructions in the README.md. This documentation is current as of version 1.5.0.
 
 ## Module Imports and Lazy Loading
 
@@ -15,6 +15,7 @@ These modules are directly accessible through the `aplustools` namespace after i
 - **Utils Module (`utils`)**: General utilities and helper functions.
 - **Web Module (`web`)**: Tools for web interactions and HTTP operations.
 - **Package Module (`package`)**: Utilities related to package management and dependencies.
+- **Security Module (`security`)**: Utilities related to cyber security.
 
 ### Usage Example
 
@@ -24,11 +25,12 @@ Here's how you can access these modules:
 import aplustools
 
 # Access lazy-loaded modules
-io_instance = aplustools.io.SomeClass()
-data_instance = aplustools.data.SomeClass()
-utils_instance = aplustools.utils.SomeClass()
-web_instance = aplustools.web.SomeClass()
-package_instance = aplustools.package.SomeClass()
+system = aplustools.io.environment.get_system()
+unien = aplustools.data.unien.Unien()
+dummy = aplustools.utils.dummy.Dummy3()
+webpage = aplustools.web.utils.WebPage("google.com")
+attr_obj = aplustools.package.AttributeObject()
+rng = aplustools.security.rand.WeightedRandom("secrets")
 ```
 
 Note: Each module includes a `local_test` function, which provides module-specific test cases, often illustrated in the wiki.
@@ -38,10 +40,10 @@ Note: Each module includes a `local_test` function, which provides module-specif
 The package dynamically adds exports from `_direct_functions`, which includes functions and utilities that can be used directly:
 
 ```python
-from aplustools import some_direct_function
+from aplustools import set_dir_to_ex
 
 # Use direct functions
-result = some_direct_function()
+set_dir_to_ex()
 ```
 
 The `__all__` attribute is defined to limit what gets imported with `from aplustools import *`. It's dynamically extended with attributes from `_direct_functions`.
