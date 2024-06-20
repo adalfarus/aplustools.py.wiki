@@ -1,53 +1,52 @@
 The data module in `aplustools` is a versatile component that primarily focuses on simplifying the management and handling of various data-related tasks in your applications. Whether you're dealing with database interactions, data generation, or other data-centric processes, this module equips you with the necessary tools to efficiently manage these tasks.
 
 # Direct Functions
-
-**truedivmod(__x: int | float, __y: int | float)**: Always returns an even result, even if floats are used.
-**encode_float(floating_point: float) -> bytes**: Encodes a floating point number.
-**decode_float(bytes_like: bytes) -> float**: Decodes a floating point number encoded by encode_float.
-**encode_int(num: int, overwrite_signed: bool = False) -> bytes**: Encodes a general integer.
-**encode_positive_int(num: int) -> bytes**: Encodes an always positive integer.
-**encode_possible_negative_int(num: int) -> bytes**: Encode a possibly negative integer.
-**decode_int(bytes_like: bytes, signed: bool = False) -> int**: Decode a general integer.
-**decode_positive_int(bytes_like: bytes) -> int**: Decode an always positive integer.
-**decode_possible_negative_int(bytes_like: bytes) -> int**: Decode a possibly negative integer.
-**encode(to_encode: _Union[int, str]) -> bytes**: Encode multiple datatypes.
-**decode(bytes_like: bytes, return_int: bool = False) -> _Union[int, str]**: Decode multiple datatypes.
-**bits(bytes_like: _typing.Union[bytes, bytearray], return_str: bool = False) -> _Union[list, str]**: Get the raw bit representation of any byteslike object.
-**nice_bits(bytes_like: _typing.Union[bytes, bytearray], spaced: bool = False, wrap_count: int = 0,
+- **truedivmod(__x: int | float, __y: int | float)**: Always returns an even result, even if floats are used.
+- **encode_float(floating_point: float) -> bytes**: Encodes a floating point number.
+- **decode_float(bytes_like: bytes) -> float**: Decodes a floating point number encoded by encode_float.
+- **encode_int(num: int, overwrite_signed: bool = False) -> bytes**: Encodes a general integer.
+- **encode_positive_int(num: int) -> bytes**: Encodes an always positive integer.
+- **encode_possible_negative_int(num: int) -> bytes**: Encode a possibly negative integer.
+- **decode_int(bytes_like: bytes, signed: bool = False) -> int**: Decode a general integer.
+- **decode_positive_int(bytes_like: bytes) -> int**: Decode an always positive integer.
+- **decode_possible_negative_int(bytes_like: bytes) -> int**: Decode a possibly negative integer.
+- **encode(to_encode: _Union[int, str]) -> bytes**: Encode multiple datatypes.
+- **decode(bytes_like: bytes, return_int: bool = False) -> _Union[int, str]**: Decode multiple datatypes.
+- **bits(bytes_like: _typing.Union[bytes, bytearray], return_str: bool = False) -> _Union[list, str]**: Get the raw bit representation of any byteslike object.
+- **nice_bits(bytes_like: _typing.Union[bytes, bytearray], spaced: bool = False, wrap_count: int = 0,
               to_chars: bool = False, edge_space: bool = False) -> str**: Like bits but with nice extra features.
-**minmax(min_val, max_val, to_reduce)**: Gets the min max of a value.
-**isEven(x: _Union[int, float, str]) -> bool**: Performs an efficient isEven calculation on various datatypes.
-**isOdd(x: _Union[int, float, str]) -> bool**: Performs an efficient isOdd calculation on various datatypes.
-**isEvenInt(x: int) -> bool**: Performs an efficient isEven calulation on integers.
-**isOddInt(x: int) -> bool**: Performs an efficient isOdd calulation on integers.
-**isEvenFloat(x: _Union[float, str]) -> _typing.Tuple[bool, bool]**: Performs an isEven check on both parts of a floating point number.
-**isOddFloat(x: _Union[float, str]) -> _typing.Tuple[bool, bool]**: Performs an isOdd check on both parts of a floating point number.
-**isEvenString(x: str) -> bool**: Performs an efficient isEven caluclation on a string.
-**isOddString(x: str) -> bool**: Performs an efficient isOdd caluclation on a string.
-**nice_number(number: int, seperator: str = ".")**: Makes large numbers easier to understand at a glance. [DEPRECATED;SLOW]
-**nn(number: int, seperator: str = ".")**: Makes large numbers easier to understand at a glance. Uses the :, formatter to get fast speeds.
-**local_nn(number: int)**: Makes larger numbers easier to understand at a glance using the local number formatting. Uses the locale module.
-**what_func(func: _typing.Callable, type_names: bool = False, return_def: bool = False) -> _typing.Optional[str]**: Makes it easy to understand function parameters from the commandline.
-**what_class(cls: _typing.Type, type_names: bool = False, return_def: bool = False) -> _typing.Optional[str]**: Makes it easy to understand class parameters from the commandline.
-**bytes_to_human_readable_binary_iec(size: int) -> str**: Formats a bit size to the iec format.
-**bytes_to_human_readable_decimal_si(size: int) -> str**: Formats a bit size to the si format.
-**bits_to_human_readable(size: float) -> str**: Convert bits to a human-readable string using SI units.
-**iterbytes(bytes_like: _typing.Union[bytes, bytearray])**: Iterates over a byteslike object. It iterates like normal and re-encodes the chars.
-**set_bits(bytes_like: _typing.Union[bytes, bytearray], start_position: int, bits: str,
+- **minmax(min_val, max_val, to_reduce)**: Gets the min max of a value.
+- **isEven(x: _Union[int, float, str]) -> bool**: Performs an efficient isEven calculation on various datatypes.
+- **isOdd(x: _Union[int, float, str]) -> bool**: Performs an efficient isOdd calculation on various datatypes.
+- **isEvenInt(x: int) -> bool**: Performs an efficient isEven calulation on integers.
+- **isOddInt(x: int) -> bool**: Performs an efficient isOdd calulation on integers.
+- **isEvenFloat(x: _Union[float, str]) -> _typing.Tuple[bool, bool]**: Performs an isEven check on both parts of a floating point number.
+- **isOddFloat(x: _Union[float, str]) -> _typing.Tuple[bool, bool]**: Performs an isOdd check on both parts of a floating point number.
+- **isEvenString(x: str) -> bool**: Performs an efficient isEven caluclation on a string.
+- **isOddString(x: str) -> bool**: Performs an efficient isOdd caluclation on a string.
+- **nice_number(number: int, seperator: str = ".")**: Makes large numbers easier to understand at a glance. [DEPRECATED;SLOW]
+- **nn(number: int, seperator: str = ".")**: Makes large numbers easier to understand at a glance. Uses the :, formatter to get fast speeds.
+- **local_nn(number: int)**: Makes larger numbers easier to understand at a glance using the local number formatting. Uses the locale module.
+- **what_func(func: _typing.Callable, type_names: bool = False, return_def: bool = False) -> _typing.Optional[str]**: Makes it easy to understand function parameters from the commandline.
+- **what_class(cls: _typing.Type, type_names: bool = False, return_def: bool = False) -> _typing.Optional[str]**: Makes it easy to understand class parameters from the commandline.
+- **bytes_to_human_readable_binary_iec(size: int) -> str**: Formats a bit size to the iec format.
+- **bytes_to_human_readable_decimal_si(size: int) -> str**: Formats a bit size to the si format.
+- **bits_to_human_readable(size: float) -> str**: Convert bits to a human-readable string using SI units.
+- **iterbytes(bytes_like: _typing.Union[bytes, bytearray])**: Iterates over a byteslike object. It iterates like normal and re-encodes the chars.
+- **set_bits(bytes_like: _typing.Union[bytes, bytearray], start_position: int, bits: str,
              byte_order: _typing.Literal["big", "little"] = "big", return_bytearray: bool = False,
              auto_expand: bool = False)**: Sets the bits at any position in a byteslike object.
-**bytes_length(data: _typing.Union[int, float, str]) -> int**: Returns the byteslength of various datatypes.
-**bit_length(data: _typing.Union[int, float, str]) -> int**: Returns the bitlength of various datatypes.
-**Bits**: Makes it easy to work with bits as it externally shows the inputted byteslike object, but the string represenation is in bits.
-**UniversalBits**: Takes in various datatypes, converts them to bytes and does the same like Bits, but externally it shows the inputted datatype instead of a byteslike object.
-**unnest_iterable(iterable, max_depth: int = 4)**: Unnests an iterable in order using recursion.
-**cutoff_iterable(iterable: _Union[list, tuple, dict, set], max_elements_start: int = 4, max_elements_end: int = 0,
+- **bytes_length(data: _typing.Union[int, float, str]) -> int**: Returns the byteslength of various datatypes.
+- **bit_length(data: _typing.Union[int, float, str]) -> int**: Returns the bitlength of various datatypes.
+- **Bits**: Makes it easy to work with bits as it externally shows the inputted byteslike object, but the string represenation is in bits.
+- **UniversalBits**: Takes in various datatypes, converts them to bytes and does the same like Bits, but externally it shows the inputted datatype instead of a byteslike object.
+- **unnest_iterable(iterable, max_depth: int = 4)**: Unnests an iterable in order using recursion.
+- **cutoff_iterable(iterable: _Union[list, tuple, dict, set], max_elements_start: int = 4, max_elements_end: int = 0,
                     show_hidden_elements_num: bool = False, return_lst: bool = False)**: Makes it easy to view long lists.
-**cutoff_string(string: str, max_chars_start: int = 4, max_chars_end: int = 0,
+- **cutoff_string(string: str, max_chars_start: int = 4, max_chars_end: int = 0,
                   show_hidden_chars_num: bool = False)**: Makes it easy to view long strings.
-**beautify_json(data_dict)**: Beautifies json (a dictionary).
-**update_dict_if_absent(original_dict, new_data)**: Updates the original dict with the new dicts value, only if that key isn't present yet in the original.
+- **beautify_json(data_dict)**: Beautifies json (a dictionary).
+- **update_dict_if_absent(original_dict, new_data)**: Updates the original dict with the new dicts value, only if that key isn't present yet in the original.
 
 # database
 
