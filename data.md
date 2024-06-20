@@ -38,8 +38,8 @@ The data module in `aplustools` is a versatile component that primarily focuses 
              auto_expand: bool = False)**: Sets the bits at any position in a byteslike object.
 - **bytes_length(data: _typing.Union[int, float, str]) -> int**: Returns the byteslength of various datatypes.
 - **bit_length(data: _typing.Union[int, float, str]) -> int**: Returns the bitlength of various datatypes.
-- **Bits**: Makes it easy to work with bits as it externally shows the inputted byteslike object, but the string represenation is in bits.
-- **UniversalBits**: Takes in various datatypes, converts them to bytes and does the same like Bits, but externally it shows the inputted datatype instead of a byteslike object.
+- **Bits**: Makes it easy to work with bits as it externally shows the inputted byteslike object, but the string represenation is in bits. [UNDER CONSTRUCTION]
+- **UniversalBits**: Takes in various datatypes, converts them to bytes and does the same like Bits, but externally it shows the inputted datatype instead of a byteslike object. [UNDER CONSTRUCTION]
 - **unnest_iterable(iterable, max_depth: int = 4)**: Unnests an iterable in order using recursion.
 - **cutoff_iterable(iterable: _Union[list, tuple, dict, set], max_elements_start: int = 4, max_elements_end: int = 0,
                     show_hidden_elements_num: bool = False, return_lst: bool = False)**: Makes it easy to view long lists.
