@@ -246,35 +246,49 @@ TBA
 aplustools.web.utils module
 ===========================
 
-LazyModuleLoader is a utility for lazy-loading Python modules and
-their submodules, with dependency checks.
+TBA
 
-This class allows for deferred loading of modules until they are
-actually used, improving performance in cases where a module may not
-always be necessary. It also checks for required dependencies
-specified in the module’s *__deps__* attribute, issuing warnings if
-any dependencies are missing or do not meet version specifications.
+**class aplustools.web.utils.WebPage(url: str)**
 
-Features: - Lazy-loads modules and submodules. - Handles both absolute
-and relative imports. - Checks module dependencies and raises warnings
-for missing or incompatible dependencies. - Provides a *load_all()*
-method to eagerly load all submodules at once.
+    Bases: ``object``
 
-:param module_name:
-    The name of the module or package to load. Can handle both
-    packages (e.g., ‘aps.io’) and modules.
+    TBA
 
-:type module_name:
-    str
+    **__init__(url: str) -> None**
 
-**aplustools.web.utils.load_all()**
+    **static check_url(url: str, timeout: float = 2.0) -> int | None**
 
-    Loads the specified module and all its submodules eagerly.
+        TBA, returns status code, None if unclear
 
-Usage Example:
-    loader = LazyModuleLoader(‘aps.io’) # Access module properties
-    lazily io = loader.some_property # Eagerly load all submodules
-    loader.load_all()
+    **fetch_page(timeout: float = 2.0) -> None**
+
+        TBA
+
+    **from_soup(func_name: str, *args: Any, **kwargs: Any) -> Any |
+    None**
+
+        TBA
+
+    **static generate_user_agent() -> str**
+
+        TBA
+
+    **get_by_class(class_name: str) -> list[Tag] | None**
+
+        TBA
+
+    **get_by_tag(tag: str) -> list[Tag] | None**
+
+        TBA
+
+    **static is_crawlable(url: str, timeout: float = 2.0) -> bool |
+    None**
+
+        TBA, if unclear returns None
+
+**aplustools.web.utils.url_validator(url: str) -> bool**
+
+    TBA
 
 
 Module contents
