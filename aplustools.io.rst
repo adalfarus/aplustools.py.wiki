@@ -663,6 +663,32 @@ TBA
         This considers whether the script is frozen (e.g.,
         PyInstaller) or running as a normal Python script.
 
+**class aplustools.io.env.OperatingSystem(*values)**
+
+    Bases: ``Enum``
+
+    Used to differentiate the operating systems
+
+    ``ANDROID = 'Android'``
+
+    ``BSD = 'BSD'``
+
+    ``DARWIN = 'Darwin'``
+
+    ``GNU_LINUX = 'Linux'``
+
+    ``IOS = 'iOS'``
+
+    ``IPADOS = 'iPadOS'``
+
+    ``NT = 'Windows'``
+
+    ``UNKNOWN = 'Unknown'``
+
+    **classmethod detect() -> Self**
+
+        Detects the current OS and returns an OperatingSystem member.
+
 **class aplustools.io.env.SystemTheme(*values)**
 
     Bases: ``Enum``
